@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Present Continuous · Get Involved! A2</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100vh; background: linear-gradient(160deg,#4d72e0,#5b3fcf 60%,#2f4fb0); color:#212940; font: 1rem/1.55 system-ui,sans-serif }
+    main { width: min(100% - 28px,680px); margin: auto; padding: 28px 0 48px }
+    header, header a { color: white }
+    h1 { font-size: clamp(2rem,7vw,3rem); line-height: 1.1; margin: .5em 0 .25em }
+    h2 { color: #27418f; line-height: 1.2; margin-top: 0 }
+    section { background: white; border-radius: 22px; padding: clamp(16px,4vw,27px); margin: 16px 0; box-shadow: 0 12px 26px #0a194646 }
+    .example { background: #eef2ff; border-radius: 12px; padding: 12px }
+    li { margin-bottom: .85em }
+    label { display: block }
+    input, select { font: inherit; max-width: 100%; padding: 5px 8px; border: 1px solid #65749c; border-radius: 8px; color: inherit; background: #fff }
+    input { width: min(100%, 24rem); display: block; margin-top: 4px }
+    button { font: inherit; font-weight: 700; background: #27418f; color: white; border: 0; padding: 10px 16px; border-radius: 12px; cursor: pointer }
+    :focus-visible { outline: 3px solid #f5c842; outline-offset: 3px }
+    .feedback { display: block; font-size: .9rem; color: #8d2921 }
+    .feedback.correct { color: #156044 }
+    summary { cursor: pointer; font-weight: 700; color: #27418f }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="../#grammar">← Грамматика вне учебника</a>
+    <h1 lang="en">Present Continuous</h1>
+    <p>Get Involved! A2 · 15–20 минут · приготовь тетрадь для мини-репортажа.</p>
+  </header>
+  <section>
+    <h2>Что происходит прямо сейчас?</h2>
+    <p>Когда действие происходит в момент разговора, используй <strong>am / is / are + глагол с -ing</strong>.</p>
+    <p class="example" lang="en">I <strong>am</strong> reading.<br>He / She / It <strong>is</strong> reading.<br>You / We / They <strong>are</strong> reading.</p>
+    <ul>
+      <li><strong>Утверждение.</strong> <span lang="en">Mia <b>is drawing</b> now.</span> — Мия сейчас рисует.</li>
+      <li><strong>Отрицание.</strong> Поставь <b>not</b> после <b>am / is / are</b>. <span lang="en">Mia <b>isn’t sleeping</b>.</span></li>
+      <li><strong>Вопрос.</strong> Поставь <b>am / is / are</b> перед тем, кто выполняет действие. <span lang="en"><b>Is Mia drawing</b>? Yes, she is. / No, she isn’t.</span></li>
+    </ul>
+    <p><strong>Как добавить -ing?</strong> <span lang="en">play → playing</span>. У <span lang="en">make</span> убираем конечную <b>e</b> → <span lang="en">making</span>. У <span lang="en">run</span> удваиваем последнюю согласную → <span lang="en">running</span>.</p>
+  </section>
+  <section>
+    <h2>Потренируйся</h2>
+    <form id="practice">
+      <h3>Выбери am, is или are</h3>
+      <ol lang="en">
+        <li><label>I <select aria-label="I … listening" data-answer="am" data-hint="С I используем am."><option value="">…</option><option>am</option><option>is</option><option>are</option></select> listening to music.</label></li>
+        <li><label>My friends <select aria-label="My friends … playing" data-answer="are" data-hint="My friends можно заменить на they."><option value="">…</option><option>am</option><option>is</option><option>are</option></select> playing outside.</label></li>
+        <li><label>The cat <select aria-label="The cat … sleeping" data-answer="is" data-hint="The cat можно заменить на it."><option value="">…</option><option>am</option><option>is</option><option>are</option></select> sleeping.</label></li>
+      </ol>
+      <h3>Впиши форму с -ing</h3>
+      <ol start="4" lang="en">
+        <li><label>We are ___ (make) sandwiches.<input autocomplete="off" data-answer="making" data-hint="Убери последнюю e и добавь -ing."></label></li>
+        <li><label>Sam is ___ (run) in the park.<input autocomplete="off" data-answer="running" data-hint="Удвой последнюю n и добавь -ing."></label></li>
+        <li><label>I am ___ (play) a game.<input autocomplete="off" data-answer="playing" data-hint="Добавь -ing к play."></label></li>
+      </ol>
+      <h3>Напиши предложение целиком</h3>
+      <ol start="7">
+        <li><label>Сделай отрицание. <span lang="en">She is watching TV.</span><input lang="en" autocomplete="off" data-answer="she is not watching tv|she isn't watching tv|she's not watching tv" data-hint="Поставь not после is или используй isn’t."></label></li>
+        <li><label>Задай вопрос. <span lang="en">They are dancing.</span><input lang="en" autocomplete="off" data-answer="are they dancing" data-hint="Поставь Are перед they."></label></li>
+        <li><label>Напиши короткий ответ. <span lang="en">Is Ben reading? No, …</span><input lang="en" autocomplete="off" data-answer="no he isn't|no he is not|he isn't|he is not" data-hint="Замени Ben на he и используй is not или isn’t."></label></li>
+      </ol>
+      <button type="submit">Проверить ответы</button>
+      <p id="result" role="status"></p>
+    </form>
+    <details>
+      <summary>Ответы для самопроверки</summary>
+      <ol lang="en">
+        <li>am</li><li>are</li><li>is</li><li>making</li><li>running</li><li>playing</li>
+        <li>She isn’t watching TV.</li><li>Are they dancing?</li><li>No, he isn’t.</li>
+      </ol>
+    </details>
+  </section>
+  <section>
+    <h2>Мини-репортаж «Прямо сейчас»</h2>
+    <p>Представь, что ведёшь прямой эфир из парка. Напиши в тетради два предложения о том, что люди или животные делают, одно отрицание и один вопрос. Ответь на свой вопрос коротко.</p>
+    <p class="example" lang="en">A girl is riding a bike. Two boys are playing football. A dog isn’t sleeping. Is the dog running? Yes, it is.</p>
+    <p>Прочитай свой репортаж вслух и покажи его учителю на следующем занятии.</p>
+  </section>
+</main>
+<script>
+  const practice = document.querySelector('#practice');
+  const answers = [...practice.querySelectorAll('[data-answer]')];
+  const result = document.querySelector('#result');
+
+  function normalize(value) {
+    return value.toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?]/g, '').trim().replace(/\s+/g, ' ');
+  }
+
+  answers.forEach((field, index) => {
+    const feedback = document.createElement('span');
+    feedback.id = 'feedback-' + index;
+    feedback.className = 'feedback';
+    feedback.lang = 'ru';
+    field.closest('li').append(feedback);
+    field.setAttribute('aria-describedby', feedback.id);
+    field.addEventListener('input', () => {
+      feedback.textContent = '';
+      field.removeAttribute('aria-invalid');
+      result.textContent = '';
+    });
+  });
+
+  practice.addEventListener('submit', event => {
+    event.preventDefault();
+    let correctCount = 0;
+    for (const field of answers) {
+      const answer = normalize(field.value);
+      const correct = field.dataset.answer.split('|').includes(answer);
+      const feedback = document.getElementById(field.getAttribute('aria-describedby'));
+      feedback.classList.toggle('correct', correct);
+      feedback.textContent = correct ? 'Верно!' : (answer ? field.dataset.hint : 'Впиши или выбери ответ.');
+      field.setAttribute('aria-invalid', String(!correct));
+      if (correct) correctCount++;
+    }
+    result.textContent = correctCount + ' из ' + answers.length + ' верно. ' +
+      (correctCount === answers.length ? 'Переходи к мини-репортажу!' : 'Посмотри подсказки и попробуй ещё раз.');
+  });
+</script>
+</body>
+</html>
