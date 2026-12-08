@@ -1,0 +1,25 @@
+* { box-sizing: border-box }
+body { margin: 0; background: linear-gradient(160deg,#4d72e0,#5b3fcf 60%,#2f4fb0); color:#212940; font: 1rem/1.55 system-ui,sans-serif }
+main { width: min(100% - 28px,720px); margin: auto; padding: 28px 0 48px }
+header, header a { color: white }
+h1 { font-size: clamp(2rem,7vw,3rem); line-height: 1.1; margin: .35em 0 }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem }
+nav a { background: #ffffff19; border: 1px solid #ffffff85; border-radius: 12px; text-decoration: none; padding: .55rem .8rem }
+h2,h3 { color: #27418f; line-height: 1.2 }
+h2 { margin-top: 0 }
+section { background: white; border-radius: 22px; padding: clamp(16px,4vw,27px); margin: 16px 0; box-shadow: 0 12px 26px #0a194646 }
+.compare { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 12px; margin-bottom: 12px }
+.compare article, form { background: #eef2ff; border-radius: 12px; padding: 12px }
+.compare h3 { margin-top: 0 }
+form { margin-block: 10px }
+label { display: block; font-weight: 650 }
+input,select { display: block; width: min(100%,28rem); min-height: 44px; margin: 8px 0; font: inherit; border: 1px solid #65749c; border-radius: 8px; padding: 6px 8px; background: white; color: inherit }
+button { min-height: 44px; margin: 2px 4px 2px 0; font: inherit; font-weight: 700; background: #27418f; color: white; border: 0; padding: 8px 12px; border-radius: 12px; cursor: pointer }
+button.secondary { background: #dce5ff; color: #213875 }
+button:disabled { opacity: .6; cursor: default }
+:focus-visible { outline: 3px solid #a47709; outline-offset: 3px }
+.feedback { color: #8d2921 }
+.feedback:empty { display: none }
+.feedback.right { color: #156044 }
+summary { cursor: pointer; font-weight: 700; color: #27418f; padding: 8px 0 }
+#clues { background: #fff url('clues.webp') no-repeat; background-size: 400% 600%; width: min(100%, 520px); aspect-ratio: 2; border-radius: 12px; border: 1px solid #d5dfff }
