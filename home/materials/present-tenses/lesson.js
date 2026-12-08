@@ -11,23 +11,23 @@ const rounds = [
     ['My sister ___ (walk) to school every day.', 'walks', 'Every day указывает на привычку. С she добавляем -s.'],
     ['Look! She ___ (ride) her bike.', 'is riding', 'Действие сейчас. Ride теряет конечную e перед -ing.'],
     ['This week he ___ (walk) to school because the road is closed.', 'is walking', 'This week описывает временное изменение.'],
-    ['She ___ (not cook) on weekdays.', "doesn't cook", 'После doesn’t поставь cook в начальной форме.'],
-    ['They ___ (not listen) right now.', "aren't listening", 'Для they нужна форма are not и глагол с -ing.'],
-    ['___ your sister play every Saturday?', 'Does', 'Вопрос о привычке. Для she используем Does.'],
-    ['___ your sister playing right now?', 'Is', 'В вопросе о действии сейчас is стоит перед подлежащим.'],
+    ['She ___ (not cook) on weekdays.', "doesn't cook", 'Это регулярная ситуация. Используй отрицательный вспомогательный глагол для she и начальную форму основного глагола.'],
+    ['They ___ (not listen) right now.', "aren't listening", 'Действие происходит сейчас. Согласуй вспомогательный глагол с they и добавь отрицание.'],
+    ['___ your sister play every Saturday?', 'Does', 'Вопрос о привычке. Выбери вспомогательный глагол Present Simple для she.'],
+    ['___ your sister playing right now?', 'Is', 'Вопрос о действии сейчас. Поставь вспомогательный глагол Present Continuous перед подлежащим.'],
     ['My brother ___ (study) English twice a week.', 'studies', 'В Present Simple согласная + y меняется на -ies.'],
-    ['Look! He ___ (run) to the bus.', 'is running', 'В слове running удваиваем n.'],
-    ['Mia / use the bus / every day? Напиши вопрос.', 'Does Mia use the bus every day?', 'Does + Mia + use.'],
-    ['Where / she / study / this week? Напиши вопрос.', 'Where is she studying this week?', 'После Where ставим is.'],
-    ['They / play football / now? Напиши вопрос.', 'Are they playing football now?', 'Are ставим перед they.']
+    ['Look! He ___ (run) to the bus.', 'is running', 'Для короткого глагола с одной гласной перед конечной согласной проверь удвоение перед -ing.'],
+    ['Mia / use the bus / every day? Напиши вопрос.', 'Does Mia use the bus every day?', 'Вопрос о привычке: вспомогательный глагол, подлежащее, затем начальная форма.'],
+    ['Where / she / study / this week? Напиши вопрос.', 'Where is she studying this week?', 'После Where поставь вспомогательный глагол, который согласуется с she.'],
+    ['They / play football / now? Напиши вопрос.', 'Are they playing football now?', 'Перенеси вспомогательный глагол перед подлежащим и проверь согласование с they.']
   ] },
   { title: '3. Сравни и исправь', items: [
     ['Ben ___ (have) breakfast right now.', 'is having', 'Have breakfast означает действие: завтракать.'],
     ['Ben ___ (have) two brothers.', 'has', 'Это факт о семье.'],
     ['I ___ (not understand) this question.', "don't understand", 'Understand обычно обозначает состояние.'],
     ['Исправь: Does Mia plays chess?', 'Does Mia play chess?', 'После Does используй play без -s.'],
-    ['Исправь: Look! He playing basketball.', "Look! He's playing basketball.", 'Добавь is перед формой playing.'],
-    ['Преврати в вопрос: She is in Class 6B.', 'Is she in Class 6B?', 'Be — главный глагол. Перенеси is в начало.'],
+    ['Исправь: Look! He playing basketball.', "Look! He's playing basketball.", 'Для действия в процессе нужен вспомогательный глагол, который согласуется с he.'],
+    ['Преврати в вопрос: She is in Class 6B.', 'Is she in Class 6B?', 'Be — главный глагол. В общем вопросе он идёт перед подлежащим.'],
     ['Вставь краткий ответ: Are they watching TV? — No, ___.', "they aren't", 'Повтори подлежащее и отрицательную форму are.'],
     ['Переведи: Я читаю каждый вечер.', 'I read every evening.', 'Регулярное действие.'],
     ['Переведи: Я сейчас читаю.', ['I am reading now.', 'I am reading right now.'], 'Действие происходит сейчас.'],
@@ -87,6 +87,15 @@ let taskNumber = 0;
 let correctAnswers = 0;
 const grammarChecks = new Map();
 const zoomChecks = new Map();
+const wrongAttempts = new Map();
+const repeatedErrors = new Map();
+
+function noteMistake(task, value) {
+  const submitted = normalize(value);
+  if (!submitted || repeatedErrors.has(task)) return;
+  if (!wrongAttempts.has(task)) wrongAttempts.set(task, submitted);
+  else if (wrongAttempts.get(task) !== submitted) repeatedErrors.set(task, value.trim().replace(/\s+/g, ' ').slice(0, 60));
+}
 const total = [...rounds, ...writtenPractice].reduce((count, round) => count + round.items.length, 0);
 function paintGrammar() {
   byId('grammar-progress').textContent = 'Верно: ' + correctAnswers + ' из ' + total;
@@ -126,6 +135,7 @@ for (const [index, round] of [...rounds, ...writtenPractice].entries()) {
       event.preventDefault();
       const right = answers.some(value => normalize(value) === normalize(field.value));
       grammarChecks.set(field.id, right);
+      if (!right) noteMistake('Грамматика №' + field.id.split('-').at(-1) + ' · ' + prompt.slice(0, 62), field.value);
       field.setAttribute('aria-invalid', String(!right));
       showFeedback(feedback, right, right ? '✓ Верно. ' + explanation
         : 'Попробуй ещё раз. ' + explanation);
@@ -167,6 +177,7 @@ byId('zoom-form').addEventListener('submit', event => {
   const simplified = text => text.replace(optionalEnding, '');
   const right = simplified(normalize(zoomField.value)) === simplified(expected);
   zoomChecks.set(roundIndex, right);
+  if (!right) noteMistake('Zoom In №' + (roundIndex + 1), zoomField.value);
   zoomField.setAttribute('aria-invalid', String(!right));
   if (right) {
     solved.set(roundIndex, zoomField.value.trim());
@@ -228,7 +239,8 @@ resultForm.addEventListener('submit', async event => {
     s: score,
     m: combinedTotal,
     f: checked,
-    d: marks.map(Number).join('')
+    d: marks.map(Number).join(''),
+    e: [...repeatedErrors].map(([task, value]) => task + ': ✗ ' + value).join('\n').slice(0, 1400) || '-'
   });
   button.disabled = true;
   showFeedback(sendStatus, false, 'Отправляю…');
