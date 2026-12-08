@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Present Simple и Present Continuous · GIA2</title>
-<link rel="stylesheet" href="lesson.css">
+<link rel="stylesheet" href="lesson.css?v=2">
 <script src="rounds.js" defer></script>
-<script src="lesson.js" defer></script>
+<script src="lesson.js?v=2" defer></script>
 </head>
 <body>
 <main>
@@ -15,7 +15,7 @@
   <p>Get Involved! A2 · Grade 6</p>
   <h1 lang="en">Present Simple or Present Continuous?</h1>
   <nav aria-label="Части урока">
-    <a href="#rules">Правила</a><a href="#casino">Grammar Casino</a><a href="#zoom">Zoom In</a><a href="#draw">Draw &amp; Guess</a>
+    <a href="#rules">Правила</a><a href="#casino">Выбери время</a><a href="#open-brackets">Раскрой скобки</a><a href="#questions">Задай вопрос</a><a href="#zoom">Zoom In</a>
   </nav>
 </header>
 <section id="rules">
@@ -34,6 +34,20 @@
       <p>Используй <b>am / is / are + глагол с -ing</b>. В вопросе поставь <b>am / is / are</b> перед подлежащим.</p>
     </article>
   </div>
+  <h3>Сигнальные слова</h3>
+  <div class="compare">
+    <article>
+      <h4 lang="en">Present Simple</h4>
+      <p class="signals" lang="en"><span class="signal simple">usually</span><span class="signal simple">often</span><span class="signal simple">every day</span><span class="signal simple">on Mondays</span><span class="signal simple">twice a week</span></p>
+      <p lang="en">He <strong>studies</strong> English <mark class="signal simple">every day</mark>.</p>
+    </article>
+    <article>
+      <h4 lang="en">Present Continuous</h4>
+      <p class="signals" lang="en"><span class="signal continuous">right now</span><span class="signal continuous">at the moment</span><span class="signal continuous">Look!</span><span class="signal continuous">Listen!</span><span class="signal continuous">this week</span></p>
+      <p lang="en"><mark class="signal continuous">Look!</mark> He <strong>is studying</strong> English.</p>
+    </article>
+  </div>
+  <p>Сначала проверь смысл. <b lang="en">This week</b> может указывать на временную ситуацию, например <span lang="en">We’re studying at home this week.</span></p>
   <details><summary>Частые ошибки</summary>
     <ul>
       <li><b>watch → watches</b>, <b>study → studies</b>, <b>make → making</b>, <b>run → running</b>.</li>
@@ -45,31 +59,34 @@
 </section>
 <section id="casino">
   <h2 lang="en">Grammar Casino</h2>
-  <p>Пройди три раунда. В каждом задании сразу появится объяснение.</p>
+  <p>Определи время по смыслу, затем повтори формы. После проверки увидишь подсказку и сможешь исправить ответ.</p>
   <p id="grammar-progress" role="status"></p>
   <div id="grammar-rounds"></div>
 </section>
+<section id="open-brackets">
+  <h2 lang="en">Open the brackets</h2>
+  <p>Выбери время по смыслу. Впиши только форму глагола в пропуск. Для Present Continuous напиши и вспомогательный глагол, и форму на <b>-ing</b>.</p>
+  <div id="bracket-items"></div>
+</section>
+<section id="questions">
+  <h2 lang="en">Ask a question</h2>
+  <p>По подсказке напиши весь вопрос. Для привычки используй <b lang="en">Do / Does</b>, для действия сейчас — <b lang="en">Am / Is / Are</b>. Если есть вопросительное слово, поставь его в самое начало.</p>
+  <div id="question-items"></div>
+</section>
 <section id="zoom">
   <h2 lang="en">Zoom In · What’s happening?</h2>
-  <p>Посмотри на две подсказки. Выбери <b>He, She</b> или <b>They</b>, скажи полное предложение и запиши его.</p>
+  <p>Опиши действие на картинках полным предложением. Выбери <b lang="en">He, She</b> или <b lang="en">They</b> и используй Present Continuous.</p>
+  <p class="worked-example">Пример для другой картинки <span lang="en">He is opening a window.</span></p>
   <p id="zoom-progress"></p>
   <div id="clues" role="img"></div>
   <form id="zoom-form">
     <label for="zoom-answer">Полное предложение</label>
     <input id="zoom-answer" lang="en" required autocomplete="off" spellcheck="false" aria-describedby="zoom-feedback">
     <button>Проверить</button>
-    <button type="button" class="secondary" id="zoom-model">Показать пример</button>
   </form>
   <p id="zoom-feedback" class="feedback" role="status"></p>
   <button type="button" class="secondary" id="zoom-prev">← Назад</button>
   <button type="button" id="zoom-next">Следующая картинка →</button>
-</section>
-<section id="draw">
-  <h2 lang="en">Draw &amp; Guess</h2>
-  <p>Нажми «Вытянуть карточку». Нарисуй действие за 25 секунд без слов и букв. Попроси кого-нибудь угадать полным предложением, затем сверьте ответ. Если ты один, сначала нарисуй действие, потом опиши рисунок вслух.</p>
-  <button type="button" id="draw-pick">Вытянуть карточку</button>
-  <p id="draw-card" lang="en" role="status" hidden></p>
-  <details id="draw-check" hidden><summary>Проверить пример ответа</summary><p id="draw-answer" lang="en"></p></details>
 </section>
 <noscript>Включи JavaScript для игр и проверки ответов.</noscript>
 </main>

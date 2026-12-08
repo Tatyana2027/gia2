@@ -34,6 +34,34 @@ const rounds = [
     ['Соедини с usually и but: I walk to school. Today I’m getting a lift.', 'I usually walk to school, but today I am getting a lift.', 'Обычный маршрут — Present Simple, временное изменение — Present Continuous.']
   ] }
 ];
+const writtenPractice = [
+  { id: 'bracket-items', items: [
+    ['He ___ (study) English every evening.', 'studies', 'Every evening описывает привычку. Проверь окончание после he.'],
+    ['He ___ (study) English now.', 'is studying', 'Now показывает, что действие уже в процессе. Проверь оба слова в форме глагола.'],
+    ['Look! She ___ (play) the piano.', 'is playing', 'Look! привлекает внимание к действию сейчас. Согласуй вспомогательный глагол с she.'],
+    ['She usually ___ (play) the piano after lunch.', 'plays', 'Usually показывает, как часто это бывает. Проверь окончание после she.'],
+    ['Listen! The twins ___ (sing) upstairs.', 'are singing', 'Пение слышно сейчас. The twins — это they.'],
+    ['Dad ___ (make) soup at the moment.', 'is making', 'At the moment показывает действие сейчас. Проверь, что стало с конечной e.'],
+    ['We often ___ (watch) films on Friday evenings.', 'watch', 'Often описывает привычку. С we используй начальную форму.'],
+    ['She ___ (watch) a film now.', 'is watching', 'Now относится к этому моменту. Используй вспомогательный глагол и -ing.'],
+    ['They ___ (not play) computer games on school nights.', "don't play", 'On school nights указывает на правило или привычку. Проверь отрицание после they.'],
+    ['Look! He ___ (run) across the playground.', 'is running', 'Действие происходит сейчас. Перед -ing удвой последнюю согласную.'],
+    ['My brother usually ___ (take) the bus to school.', 'takes', 'Usually указывает на обычный маршрут. My brother — это he.'],
+    ['This week he ___ (walk) to school because the road is closed.', 'is walking', 'Из-за ремонта он временно ходит пешком. Используй форму для временной ситуации.']
+  ] },
+  { id: 'question-items', items: [
+    ['he / study English / right now?', 'Is he studying English right now?', 'Сначала вспомогательный глагол, затем he и форма с -ing.'],
+    ['he / study English / after school?', 'Does he study English after school?', 'Это вопрос о привычке. Проверь первый глагол и начальную форму study.'],
+    ['he / usually / study in the library?', 'Does he usually study in the library?', 'Usually ставь после подлежащего, перед основным глаголом.'],
+    ['she / play the piano / at the moment?', 'Is she playing the piano at the moment?', 'Это действие сейчас. Согласуй первый глагол с she.'],
+    ['she / play the piano / on Mondays?', 'Does she play the piano on Mondays?', 'On Mondays — регулярное действие. После вспомогательного глагола не добавляй -s к play.'],
+    ['they / wait for the bus / now?', 'Are they waiting for the bus now?', 'Now указывает на действие сейчас. Согласуй первый глагол с they.'],
+    ['they / take the bus / every day?', 'Do they take the bus every day?', 'Every day указывает на привычку. Проверь вспомогательный глагол для they.'],
+    ['Where / Mia / usually / do her homework?', 'Where does Mia usually do her homework?', 'Место ставит Where в начало. Usually идёт после Mia.'],
+    ['What / the children / do / at the moment?', 'What are the children doing at the moment?', 'После What поставь вспомогательный глагол для the children.'],
+    ['Where / Ben / stay / this week?', 'Where is Ben staying this week?', 'Временная ситуация. После Where поставь вспомогательный глагол для Ben.']
+  ] }
+];
 const byId = id => document.getElementById(id);
 function el(tag, text = '') {
   const item = document.createElement(tag);
@@ -57,14 +85,17 @@ function showFeedback(node, right, message) {
 }
 let taskNumber = 0;
 let correctAnswers = 0;
-const total = rounds.reduce((count, round) => count + round.items.length, 0);
+const total = [...rounds, ...writtenPractice].reduce((count, round) => count + round.items.length, 0);
 function paintGrammar() {
   byId('grammar-progress').textContent = 'Верно: ' + correctAnswers + ' из ' + total;
 }
-for (const [index, round] of rounds.entries()) {
-  const details = el('details');
-  details.open = index === 0;
-  details.append(el('summary', round.title));
+for (const [index, round] of [...rounds, ...writtenPractice].entries()) {
+  const block = round.id ? byId(round.id) : el('details');
+  if (!round.id) {
+    block.open = index === 0;
+    block.append(el('summary', round.title));
+    byId('grammar-rounds').append(block);
+  }
   for (const [prompt, answer, explanation] of round.items) {
     const answers = [answer].flat();
     const form = el('form');
@@ -88,13 +119,13 @@ for (const [index, round] of rounds.entries()) {
     }
     const check = el('button', 'Проверить');
     form.append(label, field, check, feedback);
-    details.append(form);
+    block.append(form);
     form.addEventListener('submit', event => {
       event.preventDefault();
       const right = answers.some(value => normalize(value) === normalize(field.value));
       field.setAttribute('aria-invalid', String(!right));
       showFeedback(feedback, right, right ? '✓ Верно. ' + explanation
-        : 'Попробуй ещё раз. ' + explanation + ' Ответ: ' + answers[0]);
+        : 'Попробуй ещё раз. ' + explanation);
       if (right) {
         field.disabled = true;
         check.disabled = true;
@@ -103,7 +134,6 @@ for (const [index, round] of rounds.entries()) {
       }
     });
   }
-  byId('grammar-rounds').append(details);
 }
 paintGrammar();
 
@@ -137,26 +167,14 @@ byId('zoom-form').addEventListener('submit', event => {
     solved.set(roundIndex, zoomField.value.trim());
     paintZoom();
   }
-  showFeedback(zoomFeedback, right, right ? '✓ Верно. ' + model
-    : 'Сверь подлежащее, am / is / are и форму с -ing. Пример: ' + model);
+  const attempt = normalize(zoomField.value);
+  const words = attempt.split(' ');
+  let hint = 'Проверь действие на картинке, форму с -ing и правописание.';
+  if (words[0] !== expected.split(' ')[0]) hint = 'Посмотри, кто выполняет действие. Начни с He, She или They.';
+  else if (words[1] !== expected.split(' ')[1]) hint = 'Проверь, какой вспомогательный глагол согласуется с подлежащим.';
+  showFeedback(zoomFeedback, right, right ? '✓ Верно!' : 'Попробуй ещё раз. ' + hint);
 });
-byId('zoom-model').addEventListener('click', () =>
-  showFeedback(zoomFeedback, false, 'Пример: ' + zoomAnswers[roundIndex]));
 byId('zoom-prev').addEventListener('click', () => { roundIndex--; paintZoom(); });
 byId('zoom-next').addEventListener('click', () => { roundIndex++; paintZoom(); });
 paintZoom();
 
-const drawCards = ['run in the park', 'ride a bike', 'wash the dishes', 'play football',
-  'listen to music', 'drink water', 'have lunch', 'eat an apple', 'read a book', 'watch TV',
-  'cook dinner', 'sleep', 'swim in the pool', 'play the guitar', 'dance', 'draw a picture',
-  'take a photo', 'shop', 'study English', 'play computer games', 'sing', 'clean the house'];
-let previousCard;
-byId('draw-pick').addEventListener('click', () => {
-  const choices = drawCards.map((_, index) => index).filter(index => index !== previousCard);
-  previousCard = choices[Math.floor(Math.random() * choices.length)];
-  byId('draw-card').textContent = drawCards[previousCard];
-  byId('draw-card').hidden = false;
-  byId('draw-answer').textContent = zoomAnswers[previousCard];
-  byId('draw-check').open = false;
-  byId('draw-check').hidden = false;
-});
