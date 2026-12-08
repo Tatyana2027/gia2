@@ -85,6 +85,8 @@ function showFeedback(node, right, message) {
 }
 let taskNumber = 0;
 let correctAnswers = 0;
+const grammarChecks = new Map();
+const zoomChecks = new Map();
 const total = [...rounds, ...writtenPractice].reduce((count, round) => count + round.items.length, 0);
 function paintGrammar() {
   byId('grammar-progress').textContent = 'Верно: ' + correctAnswers + ' из ' + total;
@@ -123,6 +125,7 @@ for (const [index, round] of [...rounds, ...writtenPractice].entries()) {
     form.addEventListener('submit', event => {
       event.preventDefault();
       const right = answers.some(value => normalize(value) === normalize(field.value));
+      grammarChecks.set(field.id, right);
       field.setAttribute('aria-invalid', String(!right));
       showFeedback(feedback, right, right ? '✓ Верно. ' + explanation
         : 'Попробуй ещё раз. ' + explanation);
@@ -132,6 +135,7 @@ for (const [index, round] of [...rounds, ...writtenPractice].entries()) {
         correctAnswers++;
         paintGrammar();
       }
+      paintResult();
     });
   }
 }
@@ -162,6 +166,7 @@ byId('zoom-form').addEventListener('submit', event => {
   const expected = normalize(model);
   const simplified = text => text.replace(optionalEnding, '');
   const right = simplified(normalize(zoomField.value)) === simplified(expected);
+  zoomChecks.set(roundIndex, right);
   zoomField.setAttribute('aria-invalid', String(!right));
   if (right) {
     solved.set(roundIndex, zoomField.value.trim());
@@ -173,8 +178,77 @@ byId('zoom-form').addEventListener('submit', event => {
   if (words[0] !== expected.split(' ')[0]) hint = 'Посмотри, кто выполняет действие. Начни с He, She или They.';
   else if (words[1] !== expected.split(' ')[1]) hint = 'Проверь, какой вспомогательный глагол согласуется с подлежащим.';
   showFeedback(zoomFeedback, right, right ? '✓ Верно!' : 'Попробуй ещё раз. ' + hint);
+  paintResult();
 });
 byId('zoom-prev').addEventListener('click', () => { roundIndex--; paintZoom(); });
 byId('zoom-next').addEventListener('click', () => { roundIndex++; paintZoom(); });
 paintZoom();
 
+
+const resultForm = byId('result-form');
+const studentName = byId('student-name');
+const sendStatus = byId('send-status');
+const combinedTotal = total + zoomAnswers.length;
+
+function paintResult() {
+  byId('result-summary').textContent = 'Верно: ' + (correctAnswers + solved.size) + ' из ' +
+    combinedTotal + '. Проверено: ' + (grammarChecks.size + zoomChecks.size) + ' из ' + combinedTotal + '.';
+}
+
+try {
+  const savedName = JSON.parse(localStorage.getItem('home:name'));
+  if (typeof savedName === 'string') studentName.value = savedName;
+} catch {}
+paintResult();
+
+resultForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = resultForm.querySelector('button');
+  if (button.disabled) return;
+  const name = studentName.value.trim();
+  if (name.length < 2) {
+    showFeedback(sendStatus, false, 'Напиши имя и фамилию.');
+    studentName.focus();
+    return;
+  }
+  const checked = grammarChecks.size + zoomChecks.size;
+  if (checked < combinedTotal) {
+    showFeedback(sendStatus, false, 'Сначала проверь ответы во всех заданиях. Осталось: ' + (combinedTotal - checked) + '.');
+    return;
+  }
+  const score = correctAnswers + solved.size;
+  const marks = [
+    ...Array.from({ length: total }, (_, index) => grammarChecks.get('grammar-answer-' + (index + 1))),
+    ...zoomAnswers.map((_, index) => zoomChecks.get(index))
+  ];
+  const query = new URLSearchParams({
+    a: 'home-done',
+    l: 'gia2-present-simple-vs-continuous',
+    n: name,
+    s: score,
+    m: combinedTotal,
+    f: checked,
+    d: marks.map(Number).join('')
+  });
+  button.disabled = true;
+  showFeedback(sendStatus, false, 'Отправляю…');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch('https://functions.yandexcloud.net/d4e6a8hb8dpme19oj6i2?' + query, {
+      cache: 'no-store',
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error('Report request failed');
+    const data = await response.json();
+    if (data?.ok === false || data?.error) throw new Error('Report rejected');
+    try { localStorage.setItem('home:name', JSON.stringify(name)); } catch {}
+    studentName.readOnly = true;
+    showFeedback(sendStatus, true, 'Результат отправлен: ' + score + ' из ' + combinedTotal + '.');
+  } catch {
+    showFeedback(sendStatus, false, 'Не удалось подтвердить отправку. Проверь интернет и попробуй снова.');
+    button.disabled = false;
+  } finally {
+    clearTimeout(timeout);
+  }
+});

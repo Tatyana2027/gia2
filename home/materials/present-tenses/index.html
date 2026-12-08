@@ -6,7 +6,7 @@
 <title>Present Simple и Present Continuous · GIA2</title>
 <link rel="stylesheet" href="lesson.css?v=2">
 <script src="rounds.js" defer></script>
-<script src="lesson.js?v=2" defer></script>
+<script src="lesson.js?v=3" defer></script>
 </head>
 <body>
 <main>
@@ -15,7 +15,7 @@
   <p>Get Involved! A2 · Grade 6</p>
   <h1 lang="en">Present Simple or Present Continuous?</h1>
   <nav aria-label="Части урока">
-    <a href="#rules">Правила</a><a href="#casino">Выбери время</a><a href="#open-brackets">Раскрой скобки</a><a href="#questions">Задай вопрос</a><a href="#zoom">Zoom In</a>
+    <a href="#rules">Правила</a><a href="#casino">Выбери время</a><a href="#open-brackets">Раскрой скобки</a><a href="#questions">Задай вопрос</a><a href="#zoom">Zoom In</a><a href="#send-result">Отправить результат</a>
   </nav>
 </header>
 <section id="rules">
@@ -87,6 +87,17 @@
   <p id="zoom-feedback" class="feedback" role="status"></p>
   <button type="button" class="secondary" id="zoom-prev">← Назад</button>
   <button type="button" id="zoom-next">Следующая картинка →</button>
+</section>
+<section id="send-result">
+  <h2>Отправить результат</h2>
+  <p id="result-summary"></p>
+  <p>Проверь ответы во всех заданиях. Затем отправь имя и результат учителю в Oxy.</p>
+  <form id="result-form">
+    <label for="student-name">Имя и фамилия</label>
+    <input id="student-name" autocomplete="name" required minlength="2" maxlength="80">
+    <button type="submit">Отправить результат в Oxy</button>
+    <p id="send-status" class="feedback" role="status"></p>
+  </form>
 </section>
 <noscript>Включи JavaScript для игр и проверки ответов.</noscript>
 </main>
