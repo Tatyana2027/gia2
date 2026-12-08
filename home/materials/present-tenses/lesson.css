@@ -23,3 +23,11 @@ button:disabled { opacity: .6; cursor: default }
 .feedback.right { color: #156044 }
 summary { cursor: pointer; font-weight: 700; color: #27418f; padding: 8px 0 }
 #clues { background: #fff url('clues.webp') no-repeat; background-size: 400% 600%; width: min(100%, 520px); aspect-ratio: 2; border-radius: 12px; border: 1px solid #d5dfff }
+
+.compare h4 { margin: 0 0 .45rem; color: #27418f }
+.signals { display: flex; flex-wrap: wrap; gap: .45rem }
+.signal { display: inline-block; border-radius: .45rem; padding: .12rem .45rem; font-weight: 750 }
+.signal.simple { color: #124e43; background: #d3f4e7 }
+.signal.continuous { color: #612489; background: #f0dfff }
+.worked-example { background: #eef2ff; border-radius: 12px; padding: 10px 12px }
+.worked-example span { display: block; font-weight: 700 }
